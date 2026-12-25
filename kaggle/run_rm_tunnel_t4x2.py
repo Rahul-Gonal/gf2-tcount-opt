@@ -1,5 +1,7 @@
+import argparse
 import concurrent.futures
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -47,11 +49,11 @@ def bundle_results() -> None:
 def run_wave_dual_gpu(
     name: str, wave_idx: int, in_txt: Path,
     nt: int, st: int, ts: float, te: float, bp: int, max_up: int, slack: int,
-    sig_ref: tuple[int, int, int], r: int
+    sig_ref: tuple[int, int, int], r: int, base_seed: int = 42
 ) -> tuple[int, list[int]]:
     out0 = OUT_DIR / f"{name}_w{wave_idx}_gpu0.txt"
     out1 = OUT_DIR / f"{name}_w{wave_idx}_gpu1.txt"
-    seed_base = int(time.time() * 1000) + wave_idx * 100003
+    seed_base = base_seed + wave_idx * 100003
 
     def launch(gpu_id: int, out_path: Path, seed_off: int):
         cmd = [
@@ -94,6 +96,14 @@ def run_wave_dual_gpu(
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Dual-T4 RM(r-4, r) v3 tunneling runner.")
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=int(os.environ.get("RM_TUNNEL_BASE_SEED", "42")),
+        help="Base RNG seed (or set RM_TUNNEL_BASE_SEED; default: 42).",
+    )
+    args = parser.parse_args()
     summary: dict[str, dict] = {}
     try:
         for name in ORDER:
@@ -139,7 +149,8 @@ def main() -> None:
                     flush=True,
                 )
                 cm, cvecs = run_wave_dual_gpu(
-                    name, w_idx, cur_in, nt, st, ts, te, bp, max_up, slack, sig_ref, r
+                    name, w_idx, cur_in, nt, st, ts, te, bp, max_up, slack, sig_ref, r,
+                    base_seed=args.seed,
                 )
                 dt = time.time() - wt0
                 if cm < best_m:

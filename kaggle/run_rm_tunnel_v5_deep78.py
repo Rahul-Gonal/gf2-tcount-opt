@@ -1,3 +1,4 @@
+import argparse
 import concurrent.futures
 import glob
 import json
@@ -79,11 +80,11 @@ def find_best_wallfree(name: str) -> Path:
     return min(cands, key=lambda p: zx.Circuit.load(str(p)).to_basic_gates().tcount())
 
 
-def run_wave(name: str, w_idx: int, in_txt: Path, params: tuple, sig_ref: tuple, r: int):
+def run_wave(name: str, w_idx: int, in_txt: Path, params: tuple, sig_ref: tuple, r: int, base_seed: int = 42):
     nt, st, ts, te, bp, max_up, slack = params
     out0 = OUT_DIR / f"{name}_w{w_idx}_g0.txt"
     out1 = OUT_DIR / f"{name}_w{w_idx}_g1.txt"
-    sb = int(time.time() * 1000) + w_idx * 100003
+    sb = base_seed + w_idx * 100003
 
     def launch(gid: int, outp: Path, off: int):
         cmd = [
@@ -113,6 +114,14 @@ def run_wave(name: str, w_idx: int, in_txt: Path, params: tuple, sig_ref: tuple,
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Dual-T4 RM(r-4, r) v5 deep runner (gf2^7/8).")
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=int(os.environ.get("RM_TUNNEL_BASE_SEED", "42")),
+        help="Base RNG seed (or set RM_TUNNEL_BASE_SEED; default: 42).",
+    )
+    args = parser.parse_args()
     summary = {}
     try:
         for name in TARGETS:
@@ -149,7 +158,7 @@ def main() -> None:
                     f"T={p[2]}->{p[3]}, bias={p[4]}%, up<={p[5]}, slack={p[6]}):",
                     flush=True,
                 )
-                cm, cv = run_wave(name, wi, cur_in, p, sig_ref, r)
+                cm, cv = run_wave(name, wi, cur_in, p, sig_ref, r, base_seed=args.seed)
                 dt = time.time() - wt0
                 if cm < best_m:
                     old_m, best_m, best_vecs = best_m, cm, cv

@@ -28,8 +28,22 @@ MAX_SUPPORT = 65536
 INV_SQRT2 = 1.0 / math.sqrt(2.0)
 OVERLAP_TOL = 1.0 - 1e-10
 PHASE_TOL = 1e-10
+VERIFY_SEED = 20261225  # Fixed seed for deterministic computational-basis spot-checks.
 
 FILENAME_RE = re.compile(r"^(?P<name>.+)_(?P<tcount>\d+)T\.qasm$")
+
+
+def count_had_between_ts(circ: zx.Circuit) -> int:
+    """Count Hadamard gates occurring strictly between the first and last T-gate.
+
+    A value of 0 confirms the circuit is wall-free (all T-gates lie inside a
+    single Hadamard-free phase-polynomial core).
+    """
+    t_idxs = [i for i, g in enumerate(circ.gates) if hasattr(g, "tcount") and g.tcount() > 0]
+    if not t_idxs:
+        return 0
+    lo, hi = t_idxs[0], t_idxs[-1]
+    return sum(1 for i in range(lo + 1, hi) if circ.gates[i].name == "HAD")
 
 
 class SupportExceededError(RuntimeError):
@@ -130,7 +144,7 @@ def verify_pair(
     if t_opt != expected_t:
         return False, f"TCOUNT_MISMATCH({t_opt}!={expected_t})", 0.0, math.pi, q_orig, t_orig, t_opt, time.monotonic() - t0
 
-    rng = np.random.default_rng(20261225)
+    rng = np.random.default_rng(VERIFY_SEED)
     basis_inputs: list[list[int]] = [
         [0] * q_orig,
         [1] * q_orig,

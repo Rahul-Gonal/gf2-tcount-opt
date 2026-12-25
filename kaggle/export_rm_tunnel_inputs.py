@@ -1,3 +1,8 @@
+"""Export maximal Hadamard-free GF(2^k) phase-polynomial cores for CUDA RM(r-4, r)
+tunneling, verify mod-2 degree <= 3 signatures, splice optimized parity sets back with
+exact mod-8 Clifford residuals, and run sparse statevector verification.
+"""
+
 import json
 import math
 import os
@@ -55,7 +60,11 @@ TARGETS = [
 
 
 def exact_sig_mod2(vecs: list[int], r: int) -> tuple[int, int, int]:
-    """Collision-free mod-2 signature (linear, quadratic, cubic bitmasks)."""
+    """Collision-free mod-2 signature (linear, quadratic, cubic bitmasks).
+
+    Two parity multisets represent the same phase polynomial modulo Cliffords
+    iff their XOR-accumulated degree 1, 2, and 3 monomial parities match.
+    """
     lin = 0
     quad = 0
     cub = 0
@@ -291,7 +300,11 @@ def verify_circuits_sparse(c_ref: zx.Circuit, c_cand: zx.Circuit, n: int, n_rand
 
 
 def extract_largest_phase_block(c: zx.Circuit) -> dict | None:
-    """Tracks NOT/X via xmask so X gates never split a CNOT+phase block."""
+    """Extract the largest Hadamard-free CNOT+phase core block.
+
+    Tracks NOT/X gates via ``xmask`` so Pauli-X conjugations flip the phase
+    sign (mod 8) instead of splitting the phase polynomial at X boundaries.
+    """
     n = c.qubits
     wires = [1 << q for q in range(n)]
     xmask = [0] * n

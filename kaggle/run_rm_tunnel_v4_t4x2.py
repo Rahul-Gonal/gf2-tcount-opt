@@ -1,4 +1,4 @@
-import concurrent.futures, json, shutil, subprocess, sys, time
+import argparse, concurrent.futures, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 import pyzx as zx
 
@@ -43,11 +43,11 @@ TAGS = [
     "gf2^4_mult__wallfree", "gf2^4_mult__bestcont",
 ]
 
-def run_wave(tag, w_idx, in_txt, params, sig_ref, r):
+def run_wave(tag, w_idx, in_txt, params, sig_ref, r, base_seed=42):
     nt, st, ts, te, bp, max_up, slack = params
     out0 = OUT_DIR / f"{tag}_w{w_idx}_g0.txt"
     out1 = OUT_DIR / f"{tag}_w{w_idx}_g1.txt"
-    sb = int(time.time() * 1000) + w_idx * 100003
+    sb = base_seed + w_idx * 100003
     def launch(gid, outp, off):
         cmd = [str(WORK / "cuda_rm_tunnel"), str(in_txt), str(outp), str(gid),
                str(nt), str(st), str(sb + off), str(ts), str(te), str(bp), str(max_up), str(slack)]
@@ -68,6 +68,14 @@ def run_wave(tag, w_idx, in_txt, params, sig_ref, r):
     return best_m, best_vecs
 
 def main():
+    parser = argparse.ArgumentParser(description="Dual-T4 RM(r-4, r) v4 tunneling runner.")
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=int(os.environ.get("RM_TUNNEL_BASE_SEED", "42")),
+        help="Base RNG seed (or set RM_TUNNEL_BASE_SEED; default: 42).",
+    )
+    args = parser.parse_args()
     summary = {}
     try:
         for tag in TAGS:
@@ -91,7 +99,7 @@ def main():
             print(f"\n=== {tag} (total={meta['total_t']}T, core={best_m}, outside={outside_t}T) ===", flush=True)
             t0 = time.time()
             for wi, p in enumerate(waves, 1):
-                cm, cv = run_wave(tag, wi, cur_in, p, sig_ref, r)
+                cm, cv = run_wave(tag, wi, cur_in, p, sig_ref, r, base_seed=args.seed)
                 if cm < best_m:
                     old_m, best_m, best_vecs = best_m, cm, cv
                     cur_in.write_text(f"{r} {best_m}\n" + " ".join(map(str, best_vecs)) + "\n")

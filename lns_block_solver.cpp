@@ -1,3 +1,7 @@
+// Parallel C++23 Large Neighborhood Search (LNS) + TODD phase-polynomial optimizer.
+// Supports rank r <= 24 via Sig2368 (C(24,1)+C(24,2)+C(24,3) = 2324 <= 2368 mod-2 signature bits)
+// and deduplicated column count m <= 254 via Bits256, using up to 8 std::thread workers.
+
 #include <algorithm>
 #include <array>
 #include <atomic>

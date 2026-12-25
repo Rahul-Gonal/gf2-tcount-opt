@@ -1,4 +1,11 @@
-import json, math, os, random, shutil, subprocess, sys, tempfile, time
+"""CryptoMiniSat exact subspace-LNS driver for GF(2^k) phase-polynomial cores.
+
+Mines dense d-dimensional affine/linear subspaces (d <= 8) and checks whether
+an XOR + Sinz cardinality SAT encoding admits a strictly smaller parity subset
+with identical degree <= 3 mod-2 signature.
+"""
+
+import argparse, json, math, os, random, shutil, subprocess, sys, tempfile, time
 from collections import defaultdict
 from pathlib import Path
 import numpy as np
@@ -80,6 +87,7 @@ def lift_from_basis(c: int, basis: list[int]) -> int:
 
 
 def sinz_at_most_k_clauses(n_vars: int, k: int, next_var: int) -> tuple[list[list[int]], int]:
+    """Sinz sequential counter encoding sum(x_1..x_n) <= k using O(n*k) CNF clauses."""
     clauses: list[list[int]] = []
     if k <= 0:
         for i in range(1, n_vars + 1):
@@ -360,7 +368,7 @@ def mine_dense_subspace(Y: list[int], d: int, rng: random.Random) -> tuple[list[
     return best_cand
 
 
-def run_cms_lns(name: str, qasm_path: Path, budget_s: float) -> dict:
+def run_cms_lns(name: str, qasm_path: Path, budget_s: float, base_seed: int = 20261225) -> dict:
     c_raw = zx.Circuit.load(str(qasm_path)).to_basic_gates()
     views = [("raw", c_raw)]
     if fc is not None:
@@ -379,7 +387,7 @@ def run_cms_lns(name: str, qasm_path: Path, budget_s: float) -> dict:
     outside_t = c_view.tcount() - init_m
     sig_ref = exact_sig_mod2(Y, r)
 
-    rng = random.Random(20261225 + r)
+    rng = random.Random(base_seed + r)
     t0 = time.time()
     queries = 0
     hits = 0
@@ -430,6 +438,14 @@ def run_cms_lns(name: str, qasm_path: Path, budget_s: float) -> dict:
 
 
 def main():
+    parser = argparse.ArgumentParser(description="CryptoMiniSat subspace-LNS driver.")
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=int(os.environ.get("CMS_BASE_SEED", "20261225")),
+        help="Base RNG seed (or set CMS_BASE_SEED; default: 20261225).",
+    )
+    args = parser.parse_args()
     budgets = {
         "gf2^4_mult": 600.0,
         "gf2^5_mult": 900.0,
@@ -445,7 +461,7 @@ def main():
                 print(f"[SKIP] {name}: no qasm in {QASM_DIR}")
                 continue
             best_p = min(cands, key=lambda p: zx.Circuit.load(str(p)).to_basic_gates().tcount())
-            summary[name] = run_cms_lns(name, best_p, b_s)
+            summary[name] = run_cms_lns(name, best_p, b_s, base_seed=args.seed)
             (OUT_DIR / "cms_summary.json").write_text(json.dumps(summary, indent=2))
             shutil.make_archive(str(ZIP_BASE), "zip", OUT_DIR)
 

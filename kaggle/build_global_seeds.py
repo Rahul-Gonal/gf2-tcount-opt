@@ -1,3 +1,7 @@
+"""Build global algebraic bilinear GF(2^k) multiplication seeds (k = 4..8) using
+Karatsuba, Tower-Karatsuba, and P^1(F_4) decompositions to escape schoolbook local minima.
+"""
+
 import json
 import math
 import time

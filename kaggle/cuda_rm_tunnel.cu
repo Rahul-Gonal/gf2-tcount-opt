@@ -1,3 +1,10 @@
+// Warp-parallel RM(r-4, r) 4-flat simulated annealing tunneling solver (NVIDIA T4 / sm_75).
+// Each warp runs one independent trajectory on a GF(2)^r parity-vector set in shared memory:
+//   - s_mode 0: linear 4-flats containing 0 (gains an extra -1 discount because 0 is omitted)
+//   - s_mode 1: u1-pair mining via warp ballot compaction to propose high-overlap 4-flats
+//   - s_mode 2: general affine 4-flats with optional 2-flat collision bias
+//   - Accepts updates using 3-phase mark / compact / append to keep the open-addressed hash safe.
+
 #include <cuda_runtime.h>
 #include <cmath>
 #include <cstdint>
@@ -169,6 +176,8 @@ __global__ void rm4_tunnel_kernel(
         __syncthreads();
         if (s_stop) break;
 
+        // Mode 1: warp-parallel u1-pair mining finds pairs (y_i, y_i ^ u1) in y via __ballot_sync
+        // and compacts matching indices into shared memory pair_a[] for high-overlap 4-flat proposals.
         if (s_mode == 1) {
             uint32_t u1 = s_u1;
             int np = 0;
@@ -306,6 +315,7 @@ __global__ void rm4_tunnel_kernel(
                 if (p == 0) zero2 = 1;
                 else if (ht_find(ht, y, p) >= 0) ++hit2;
             }
+            // 0 in V discount: flipping a 4-flat containing 0 only touches 15 nonzero vectors instead of 16.
             int has_zero = s_zero1 | zero2;
             my_delta = 16 - 2 * (s_hit1 + hit2) - has_zero;
             my_score = (((uint32_t)(my_delta + 32)) << 8) | (xorshift32(rng) & 0xFFu);
@@ -343,6 +353,8 @@ __global__ void rm4_tunnel_kernel(
                         else if (delta == 0) ++s_neut;
                         else ++s_uph;
 
+                        // 3-phase update (collect additions -> mark removals as 0 -> compact & append)
+                        // so hash lookups stay consistent before rebuilding ht[] on the full warp.
                         uint32_t to_add[16];
                         int n_add = 0;
                         int hit_pos[16];

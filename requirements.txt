@@ -1,3 +1,14 @@
-pyzx
-quizx
-numpy
+# Core runtime & verification dependencies (exact pins from .venv)
+pyzx==0.10.9
+quizx==0.4.0
+numpy==2.5.5
+matplotlib==3.11.2
+
+# Notebook execution (for demo.ipynb)
+nbformat==5.11.1
+nbconvert==7.18.0
+ipykernel==7.4.0
+
+# Optional:
+# pennylane==0.45.1   # optional dataset download snippet in demo.ipynb (installed in .venv; see requirements-freeze.txt)
+# pycryptosat         # optional CryptoMiniSat bindings for kaggle/phase3_cms_subspace_lns.py (not installed in .venv)
