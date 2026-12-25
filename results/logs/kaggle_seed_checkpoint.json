@@ -1,0 +1,413 @@
+{
+  "gf2^8_mult": {
+    "status": "DONE",
+    "old_best_t": 218,
+    "seed_t": 189,
+    "final_t": 135,
+    "delta_vs_old_best": -83,
+    "delta_vs_seed": -54,
+    "best_path": "/kaggle/working/op-T-imize/results/kaggle_seed_winners/gf2^8_mult_global_opt.qasm",
+    "last_round": 4,
+    "trajectory": [
+      189,
+      149,
+      141,
+      140,
+      135
+    ],
+    "verify": "SV_PASS(5)",
+    "elapsed_s": 15698.6,
+    "entry": {
+      "status": "DONE",
+      "stage": 1,
+      "circuit": "gf2^8_mult",
+      "q": 24,
+      "orig_t": 448,
+      "quizx_t": 264,
+      "prev_best_t": 140,
+      "start_t": 140,
+      "final_t": 135,
+      "delta_vs_prev": -5,
+      "trajectory": [
+        140,
+        135
+      ],
+      "verify": "SV_PASS(5)",
+      "min_overlap": "0.999999999999974",
+      "max_phase_diff": "7.99e-15",
+      "best_path": "results/kaggle_seed_winners/gf2^8_mult_r4.qasm",
+      "notes": "improved via r1_splice_quizx_extract (140 -> 135)",
+      "elapsed_s": 3342.38,
+      "rounds": [
+        {
+          "round": 1,
+          "start_t": 140,
+          "lns_runs": [
+            {
+              "view": "quizx_extract",
+              "seg_idx": 7,
+              "r": 24,
+              "orig_m": 126,
+              "best_m": 121,
+              "saved": 5,
+              "restarts": 387,
+              "total_iters": 11536,
+              "runtime_s": 1200.0,
+              "sig_verified": true,
+              "cache_hit": false
+            },
+            {
+              "view": "greedy_had_commute",
+              "seg_idx": 6,
+              "r": 24,
+              "orig_m": 120,
+              "best_m": 120,
+              "saved": 0,
+              "restarts": 79,
+              "total_iters": 2321,
+              "runtime_s": 240.0,
+              "sig_verified": true,
+              "cache_hit": false
+            },
+            {
+              "view": "teleport_greedy_had_commute",
+              "seg_idx": 6,
+              "r": 24,
+              "orig_m": 120,
+              "best_m": 120,
+              "saved": 0,
+              "restarts": 79,
+              "total_iters": 2321,
+              "runtime_s": 240.0,
+              "sig_verified": true,
+              "cache_hit": true
+            }
+          ],
+          "end_t": 135,
+          "improved": true
+        }
+      ],
+      "oob_count": 0
+    }
+  },
+  "gf2^7_mult": {
+    "status": "DONE",
+    "old_best_t": 163,
+    "seed_t": 156,
+    "final_t": 116,
+    "delta_vs_old_best": -47,
+    "delta_vs_seed": -40,
+    "best_path": "/kaggle/working/op-T-imize/results/kaggle_seed_winners/gf2^7_mult_global_opt.qasm",
+    "last_round": 3,
+    "trajectory": [
+      156,
+      131,
+      117,
+      116
+    ],
+    "verify": "SV_PASS(10)",
+    "elapsed_s": 5912.5,
+    "entry": {
+      "status": "DONE",
+      "stage": 1,
+      "circuit": "gf2^7_mult",
+      "q": 21,
+      "orig_t": 343,
+      "quizx_t": 217,
+      "prev_best_t": 117,
+      "start_t": 117,
+      "final_t": 116,
+      "delta_vs_prev": -1,
+      "trajectory": [
+        117,
+        116
+      ],
+      "verify": "SV_PASS(10)",
+      "min_overlap": "0.999999999999980",
+      "max_phase_diff": "6.22e-15",
+      "best_path": "results/kaggle_seed_winners/gf2^7_mult_r3.qasm",
+      "notes": "improved via r1_splice_quizx_extract (117 -> 116)",
+      "elapsed_s": 1437.61,
+      "rounds": [
+        {
+          "round": 1,
+          "start_t": 117,
+          "lns_runs": [
+            {
+              "view": "quizx_extract",
+              "seg_idx": 5,
+              "r": 21,
+              "orig_m": 106,
+              "best_m": 105,
+              "saved": 1,
+              "restarts": 406,
+              "total_iters": 12113,
+              "runtime_s": 900.01,
+              "sig_verified": true,
+              "cache_hit": false
+            },
+            {
+              "view": "greedy_had_commute",
+              "seg_idx": 6,
+              "r": 21,
+              "orig_m": 100,
+              "best_m": 100,
+              "saved": 0,
+              "restarts": 90,
+              "total_iters": 2627,
+              "runtime_s": 180.0,
+              "sig_verified": true,
+              "cache_hit": false
+            },
+            {
+              "view": "teleport_greedy_had_commute",
+              "seg_idx": 6,
+              "r": 21,
+              "orig_m": 100,
+              "best_m": 100,
+              "saved": 0,
+              "restarts": 90,
+              "total_iters": 2627,
+              "runtime_s": 180.0,
+              "sig_verified": true,
+              "cache_hit": true
+            }
+          ],
+          "end_t": 116,
+          "improved": true
+        }
+      ],
+      "oob_count": 0
+    }
+  },
+  "gf2^6_mult": {
+    "status": "DONE",
+    "old_best_t": 115,
+    "seed_t": 105,
+    "final_t": 77,
+    "delta_vs_old_best": -38,
+    "delta_vs_seed": -28,
+    "best_path": "/kaggle/working/op-T-imize/results/kaggle_seed_winners/gf2^6_mult_global_opt.qasm",
+    "last_round": 1,
+    "trajectory": [
+      105,
+      77
+    ],
+    "verify": "SV_PASS(21)",
+    "elapsed_s": 2028.1,
+    "entry": {
+      "status": "DONE",
+      "stage": 1,
+      "circuit": "gf2^6_mult",
+      "q": 18,
+      "orig_t": 252,
+      "quizx_t": 150,
+      "prev_best_t": 105,
+      "start_t": 105,
+      "final_t": 77,
+      "delta_vs_prev": -28,
+      "trajectory": [
+        105,
+        77
+      ],
+      "verify": "SV_PASS(21)",
+      "min_overlap": "0.999999999999985",
+      "max_phase_diff": "4.00e-15",
+      "best_path": "results/kaggle_seed_winners/gf2^6_mult_r1.qasm",
+      "notes": "improved via r1_splice_quizx_extract (105 -> 77)",
+      "elapsed_s": 1204.92,
+      "rounds": [
+        {
+          "round": 1,
+          "start_t": 105,
+          "lns_runs": [
+            {
+              "view": "quizx_extract",
+              "seg_idx": 1,
+              "r": 18,
+              "orig_m": 105,
+              "best_m": 77,
+              "saved": 28,
+              "restarts": 265,
+              "total_iters": 7911,
+              "runtime_s": 600.0,
+              "sig_verified": true,
+              "cache_hit": false
+            },
+            {
+              "view": "greedy_had_commute",
+              "seg_idx": 2,
+              "r": 18,
+              "orig_m": 60,
+              "best_m": 59,
+              "saved": 1,
+              "restarts": 115,
+              "total_iters": 3404,
+              "runtime_s": 120.0,
+              "sig_verified": true,
+              "cache_hit": false
+            },
+            {
+              "view": "teleport_greedy_had_commute",
+              "seg_idx": 2,
+              "r": 18,
+              "orig_m": 60,
+              "best_m": 59,
+              "saved": 1,
+              "restarts": 115,
+              "total_iters": 3404,
+              "runtime_s": 120.0,
+              "sig_verified": true,
+              "cache_hit": true
+            },
+            {
+              "view": "greedy_had_commute",
+              "seg_idx": 0,
+              "r": 12,
+              "orig_m": 25,
+              "best_m": 25,
+              "saved": 0,
+              "restarts": 211,
+              "total_iters": 6265,
+              "runtime_s": 120.04,
+              "sig_verified": true,
+              "cache_hit": false
+            },
+            {
+              "view": "teleport_greedy_had_commute",
+              "seg_idx": 0,
+              "r": 12,
+              "orig_m": 25,
+              "best_m": 25,
+              "saved": 0,
+              "restarts": 211,
+              "total_iters": 6265,
+              "runtime_s": 120.04,
+              "sig_verified": true,
+              "cache_hit": true
+            },
+            {
+              "view": "greedy_had_commute",
+              "seg_idx": 1,
+              "r": 15,
+              "orig_m": 20,
+              "best_m": 20,
+              "saved": 0,
+              "restarts": 108,
+              "total_iters": 3201,
+              "runtime_s": 45.01,
+              "sig_verified": true,
+              "cache_hit": false
+            },
+            {
+              "view": "teleport_greedy_had_commute",
+              "seg_idx": 1,
+              "r": 15,
+              "orig_m": 20,
+              "best_m": 20,
+              "saved": 0,
+              "restarts": 108,
+              "total_iters": 3201,
+              "runtime_s": 45.01,
+              "sig_verified": true,
+              "cache_hit": true
+            }
+          ],
+          "end_t": 77,
+          "improved": true
+        }
+      ],
+      "oob_count": 0
+    }
+  },
+  "gf2^5_mult": {
+    "status": "DONE",
+    "old_best_t": 87,
+    "seed_t": 93,
+    "final_t": 66,
+    "delta_vs_old_best": -21,
+    "delta_vs_seed": -27,
+    "best_path": "/kaggle/working/op-T-imize/results/kaggle_seed_winners/gf2^5_mult_global_opt.qasm",
+    "last_round": 2,
+    "trajectory": [
+      93,
+      76,
+      66
+    ],
+    "verify": "SV_PASS(21)",
+    "elapsed_s": 1855.6,
+    "entry": {
+      "status": "DONE",
+      "stage": 1,
+      "circuit": "gf2^5_mult",
+      "q": 15,
+      "orig_t": 175,
+      "quizx_t": 115,
+      "prev_best_t": 76,
+      "start_t": 76,
+      "final_t": 66,
+      "delta_vs_prev": -10,
+      "trajectory": [
+        76,
+        68,
+        66
+      ],
+      "verify": "SV_PASS(21)",
+      "min_overlap": "0.999999999999975",
+      "max_phase_diff": "3.11e-15",
+      "best_path": "results/kaggle_seed_winners/gf2^5_mult_r2.qasm",
+      "notes": "improved via r1_splice_quizx_extract_a (76 -> 68 -> 66)",
+      "elapsed_s": 624.98,
+      "rounds": [
+        {
+          "round": 1,
+          "start_t": 76,
+          "lns_runs": [
+            {
+              "view": "quizx_extract",
+              "seg_idx": 3,
+              "r": 15,
+              "orig_m": 73,
+              "best_m": 65,
+              "saved": 8,
+              "restarts": 303,
+              "total_iters": 9046,
+              "runtime_s": 300.01,
+              "sig_verified": true,
+              "cache_hit": false
+            },
+            {
+              "view": "greedy_had_commute",
+              "seg_idx": 3,
+              "r": 15,
+              "orig_m": 70,
+              "best_m": 64,
+              "saved": 6,
+              "restarts": 96,
+              "total_iters": 2823,
+              "runtime_s": 90.0,
+              "sig_verified": true,
+              "cache_hit": false
+            },
+            {
+              "view": "teleport_greedy_had_commute",
+              "seg_idx": 3,
+              "r": 15,
+              "orig_m": 70,
+              "best_m": 64,
+              "saved": 6,
+              "restarts": 96,
+              "total_iters": 2823,
+              "runtime_s": 90.0,
+              "sig_verified": true,
+              "cache_hit": true
+            }
+          ],
+          "end_t": 66,
+          "improved": true
+        }
+      ],
+      "oob_count": 0
+    }
+  }
+}

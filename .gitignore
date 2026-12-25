@@ -1,0 +1,39 @@
+# Python environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# OS / editor artifacts
+.DS_Store
+._*
+.vscode/
+.idea/
+
+# Compiled binaries & build artifacts
+lns_block_solver
+block_solver
+cuda_rm_tunnel
+a.out
+*.o
+*.so
+*.dylib
+*.exe
+
+# Archives, staging directories & logs
+*.zip
+_import_tmp/
+results/_*
+results/archive/
+*.log
+
+# Large external dataset (>10 MB)
+datasets/
+*.h5
+
+# Kaggle / local wave dumps
+results/rm_tunnel*/*_g[01].txt
+results/rm_tunnel*/*_gpu[01].txt
+results/rm_tunnel*/*_cur.txt

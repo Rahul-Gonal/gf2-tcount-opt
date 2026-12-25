@@ -1,0 +1,65 @@
+circuit,qubits,orig_t,fr_t,fr_ms,fr_verify,tr_t,tr_ms,tr_verify,qz_t,qz_ms,qz_verify,notes
+qc/gf2^256_mult.qc,769,458752,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,fr:pyzx size guard (gates=853755 > 15000); tr:pyzx size guard (gates=853755 > 15000); qz:quizx size guard (gates=853755 > 300000)
+qasm/gf2^256_mult.qasm,768,458752,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,fr:pyzx size guard (gates=1115899 > 15000); tr:pyzx size guard (gates=1115899 > 15000); qz:quizx size guard (gates=1115899 > 300000)
+qasm/hwb12.qasm,20,171465,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,fr:pyzx size guard (gates=514412 > 15000); tr:pyzx size guard (gates=514412 > 15000); qz:quizx size guard (gates=514412 > 300000)
+qc/hwb12.qc,20,171465,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,fr:pyzx size guard (gates=416432 > 15000); tr:pyzx size guard (gates=416432 > 15000); qz:quizx size guard (gates=416432 > 300000)
+qc/gf2^128_mult.qc,385,114688,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,TIMEOUT,-,SKIPPED,fr:pyzx size guard (gates=213883 > 15000); tr:pyzx size guard (gates=213883 > 15000); qz:quizx timeout >12s
+qasm/gf2^128_mult.qasm,384,114688,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,TIMEOUT,-,SKIPPED,fr:pyzx size guard (gates=279419 > 15000); tr:pyzx size guard (gates=279419 > 15000); qz:quizx timeout >12s
+qasm/hwb11.qasm,15,84196,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,TIMEOUT,-,SKIPPED,fr:pyzx size guard (gates=256181 > 15000); tr:pyzx size guard (gates=256181 > 15000); qz:quizx timeout >12s
+qc/hwb11.qc,15,84196,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,TIMEOUT,-,SKIPPED,fr:pyzx size guard (gates=208069 > 15000); tr:pyzx size guard (gates=208069 > 15000); qz:quizx timeout >12s
+qasm/hwb10.qasm,16,29939,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,15891,6962.0,SKIPPED,fr:pyzx size guard (gates=91642 > 15000); tr:pyzx size guard (gates=91642 > 15000)
+qc/hwb10.qc,16,29939,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,15891,6983.7,SKIPPED,fr:pyzx size guard (gates=74534 > 15000); tr:pyzx size guard (gates=74534 > 15000)
+qc/gf2^64_mult.qc,193,28672,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,TIMEOUT,-,SKIPPED,fr:pyzx size guard (gates=53691 > 15000); tr:pyzx size guard (gates=53691 > 15000); qz:quizx timeout >12s
+qasm/gf2^64_mult.qasm,192,28672,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,TIMEOUT,-,SKIPPED,fr:pyzx size guard (gates=70075 > 15000); tr:pyzx size guard (gates=70075 > 15000); qz:quizx timeout >12s
+qasm/mod_adder_1048576.qasm,58,17290,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,TIMEOUT,-,SKIPPED,fr:pyzx size guard (gates=46950 > 15000); tr:pyzx size guard (gates=46950 > 15000); qz:quizx timeout >12s
+qc/mod_adder_1048576.qc,58,17290,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,TIMEOUT,-,SKIPPED,fr:pyzx size guard (gates=37070 > 15000); tr:pyzx size guard (gates=37070 > 15000); qz:quizx timeout >12s
+qc/gf2^32_mult.qc,97,7168,TIMEOUT,-,SKIPPED,TIMEOUT,-,SKIPPED,TIMEOUT,-,SKIPPED,fr:full_reduce timeout >8s; tr:teleport_reduce timeout >8s; qz:quizx timeout >12s
+qasm/gf2^32_mult.qasm,96,7168,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,TIMEOUT,-,SKIPPED,fr:pyzx size guard (gates=17658 > 15000); tr:pyzx size guard (gates=17658 > 15000); qz:quizx timeout >12s
+qasm/hwb8.qasm,12,5887,SKIPPED,-,SKIPPED,SKIPPED,-,SKIPPED,3517,438.5,SKIPPED,fr:pyzx size guard (gates=18220 > 15000); tr:pyzx size guard (gates=18220 > 15000)
+qc/hwb8.qc,12,5887,TIMEOUT,-,SKIPPED,TIMEOUT,-,SKIPPED,3517,435.8,SKIPPED,fr:full_reduce timeout >8s; tr:teleport_reduce timeout >8s
+qasm/cycle_17_3.qasm,35,4739,TIMEOUT,-,SKIPPED,TIMEOUT,-,SKIPPED,ERR,-,SKIPPED,fr:full_reduce timeout >8s; tr:teleport_reduce timeout >8s; qz:ValueError: No extractible vertex found.
+qasm/ham15-high.qasm,20,2457,TIMEOUT,-,SKIPPED,TIMEOUT,-,SKIPPED,1019,107.1,SKIPPED,fr:full_reduce timeout >8s; tr:teleport_reduce timeout >8s
+qasm/mod_adder_1024.qasm,28,1995,TIMEOUT,-,SKIPPED,TIMEOUT,-,SKIPPED,1011,43.3,SKIPPED,fr:full_reduce timeout >8s; tr:teleport_reduce timeout >8s
+qc/gf2^16_mult.qc,49,1792,TIMEOUT,-,SKIPPED,TIMEOUT,-,SKIPPED,1040,269.6,SKIPPED,fr:full_reduce timeout >8s; tr:teleport_reduce timeout >8s
+qasm/gf2^16_mult.qasm,48,1792,TIMEOUT,-,SKIPPED,TIMEOUT,-,SKIPPED,1040,286.9,SKIPPED,fr:full_reduce timeout >8s; tr:teleport_reduce timeout >8s
+qasm/gf2^10_mult.qasm,30,700,410,4347.1,SKIPPED,410,3847.7,SKIPPED,410,29.0,SKIPPED,
+qc/gf2^10_mult.qc,30,700,410,6942.6,SKIPPED,410,6373.3,SKIPPED,410,29.1,SKIPPED,
+qasm/ham15-med.qasm,17,574,212,2459.6,SKIPPED,212,2323.6,SKIPPED,212,15.0,SKIPPED,
+qc/ham15-med.qc,17,574,212,2854.9,SKIPPED,212,2652.4,SKIPPED,212,15.4,SKIPPED,
+qasm/gf2^9_mult.qasm,27,567,351,2008.0,SKIPPED,351,1669.5,SKIPPED,351,18.7,SKIPPED,
+qc/gf2^9_mult.qc,27,567,351,2374.4,SKIPPED,351,2007.8,SKIPPED,351,17.9,SKIPPED,
+qasm/gf2^8_mult.qasm,24,448,264,2638.1,SKIPPED,264,2434.3,SKIPPED,264,14.9,SKIPPED,
+qc/gf2^8_mult.qc,24,448,264,2105.9,SKIPPED,264,1886.5,SKIPPED,264,14.7,SKIPPED,
+qasm/qcla_mod_7.qasm,26,413,237,3502.4,SKIPPED,237,901.8,SKIPPED,237,9.9,SKIPPED,
+qasm/adder_8.qasm,24,399,173,1050.9,PASS,173,786.4,PASS,173,8.7,PASS,
+qc/adder_8.qc,24,399,173,1074.7,PASS,173,760.3,PASS,173,8.5,PASS,
+qasm/gf2^7_mult.qasm,21,343,217,675.4,SKIPPED,217,554.5,PASS,217,9.0,SKIPPED,
+qc/gf2^7_mult.qc,21,343,217,680.1,SKIPPED,217,542.0,PASS,217,8.4,SKIPPED,
+qasm/grover_5.qasm,9,336,166,475.8,PASS,166,461.2,PASS,166,5.9,PASS,
+qasm/gf2^6_mult.qasm,18,252,150,741.8,SKIPPED,150,683.0,PASS,150,5.8,SKIPPED,
+qc/gf2^6_mult.qc,18,252,150,611.4,SKIPPED,150,535.4,PASS,150,6.2,SKIPPED,
+qasm/qcla_adder_10.qasm,36,238,162,774.2,PASS,162,273.8,PASS,162,6.0,PASS,
+qasm/barenco_tof_10.qasm,19,224,100,416.6,PASS,100,242.2,PASS,100,3.8,PASS,
+qasm/qcla_com_7.qasm,24,203,95,565.5,PASS,95,236.8,PASS,95,4.3,PASS,
+qasm/csum_mux_9.qasm,30,196,84,314.9,PASS,84,211.6,PASS,84,3.7,PASS,
+qc/csum_mux_9.qc,30,196,84,337.9,PASS,84,236.1,PASS,84,3.5,PASS,
+qasm/gf2^5_mult.qasm,15,175,115,246.4,PASS,115,208.6,PASS,115,3.7,PASS,
+qasm/ham15-low.qasm,17,161,97,424.7,PASS,97,333.8,PASS,97,5.4,PASS,
+qasm/tof_10.qasm,19,119,71,128.9,PASS,71,84.6,PASS,71,2.5,PASS,
+qasm/mod_red_21.qasm,11,119,73,134.2,PASS,73,121.2,PASS,73,2.8,PASS,
+qasm/gf2^4_mult.qasm,12,112,68,132.0,PASS,68,118.7,PASS,68,2.2,PASS,
+qc/fprenorm.qc,10,112,94,126.3,PASS,94,111.3,PASS,94,3.0,PASS,
+qasm/hwb6.qasm,7,105,75,103.2,PASS,75,97.6,PASS,75,2.6,PASS,
+qasm/barenco_tof_5.qasm,9,84,40,57.9,PASS,40,56.0,PASS,40,1.6,PASS,
+qasm/rc_adder_6.qasm,14,77,47,67.9,PASS,47,58.3,PASS,47,1.8,PASS,
+qasm/csla_mux_3.qasm,15,70,62,50.8,PASS,62,41.4,PASS,62,1.8,PASS,
+qasm/vbe_adder_3.qasm,10,70,24,56.3,PASS,24,58.9,PASS,24,2.0,PASS,
+qasm/qft_4.qasm,5,69,67,44.6,PASS,67,43.0,PASS,67,1.3,PASS,
+qc/qft_4.qc,5,69,67,30.2,PASS,67,27.4,PASS,67,1.7,PASS,
+qasm/barenco_tof_4.qasm,7,56,28,29.8,PASS,28,28.5,PASS,28,1.2,PASS,
+qasm/mod_mult_55.qasm,9,49,35,37.5,PASS,35,34.1,PASS,35,1.7,PASS,
+qasm/tof_5.qasm,9,49,31,22.9,PASS,31,20.3,PASS,31,1.4,PASS,
+qasm/tof_4.qasm,7,35,23,14.1,PASS,23,12.9,PASS,23,0.9,PASS,
+qasm/barenco_tof_3.qasm,5,28,16,11.6,PASS,16,10.9,PASS,16,1.1,PASS,
+qasm/mod5_4.qasm,5,28,8,14.4,PASS,8,14.7,PASS,8,0.9,PASS,
+qasm/tof_3.qasm,5,21,15,8.2,PASS,15,7.7,PASS,15,1.0,PASS,

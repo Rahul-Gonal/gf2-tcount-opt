@@ -1,0 +1,19 @@
+circuit,qubits,orig_t,qz_t,v2_best,v3_best,trajectory,delta_vs_v2,verify,runtime_s
+csla_mux_3.qasm,15,70,62,43,44,70 -> 46 -> 44,1,UNVERIFIED,3.48
+gf2^4_mult.qasm,12,112,68,53,52,112 -> 52,-1,UNVERIFIED,45.38
+csum_mux_9.qasm,30,196,84,72,74,196 -> 74,2,UNVERIFIED,47.86
+mod_mult_55.qasm,9,49,35,24,20,49 -> 29 -> 20,-4,EXACT_PASS,0.49
+adder_8.qasm,24,399,173,163,173,399 -> 173,10,EXACT_PASS,3.90
+ham15-med.qasm,17,574,212,207,212,574 -> 212,5,EXACT_PASS,4.85
+ham15-low.qasm,17,161,97,97,97,161 -> 97,0,EXACT_PASS,1.98
+grover_5.qasm,9,336,166,166,166,336 -> 166,0,EXACT_PASS,1.07
+qcla_mod_7.qasm,26,413,237,232,237,413 -> 237,5,EXACT_PASS,9.56
+hwb6.qasm,7,105,75,71,70,105 -> 73 -> 70,-1,EXACT_PASS,0.93
+qcla_com_7.qasm,24,203,95,92,92,203 -> 92,0,UNVERIFIED,13.41
+qft_4.qasm,5,69,67,65,65,69 -> 66 -> 65,0,EXACT_PASS,0.41
+mod_red_21.qasm,11,119,73,72,72,119 -> 73 -> 72,0,UNVERIFIED,1.33
+gf2^5_mult.qasm,15,175,115,115,102,175 -> 109 -> 102,-13,UNVERIFIED,62.55
+gf2^6_mult.qasm,18,252,150,150,150,252 -> 150,0,EXACT_PASS,60.03
+gf2^7_mult.qasm,21,343,217,217,217,343 -> 217,0,EXACT_PASS,45.93
+gf2^8_mult.qasm,24,448,264,264,264,448 -> 264,0,EXACT_PASS,56.72
+qcla_adder_10.qasm,36,238,162,162,158,238 -> 158,-4,UNVERIFIED,14.36

@@ -1,0 +1,37 @@
+circuit,qubits,gates,orig_t,qz_t,qz_ms,pb_t,pb_ms,fo_t,fo_ms,hyb1_t,hyb1_ms,hyb2_t,hyb2_ms,best_t,best_method,gain_vs_qz,verify,notes
+csla_mux_3.qasm,15,210,70,62,2.1,46,505.1,48,460.7,43,216.1,43,346.5,43,HYB1,19,FAIL,verify:verify_equality
+gf2^4_mult.qasm,12,289,112,68,2.8,54,2805.4,54,4166.0,53,6436.9,53,9538.8,53,HYB1,15,FAIL,verify:verify_equality
+csum_mux_9.qasm,30,532,196,84,4.3,74,8858.0,74,8696.9,72,7901.7,72,9920.5,72,HYB1,12,FAIL,verify:verify_equality
+mod_mult_55.qasm,9,147,49,35,1.6,29,21.5,29,25.1,33,47.2,24,77.3,24,HYB2,11,TIMEOUT,verify:compare_tensors timeout >15s
+adder_8.qasm,24,1128,399,173,10.6,253,5927.9,240,6020.6,167,4498.8,163,6682.4,163,HYB2,10,FAIL,verify:verify_equality
+ham15-med.qasm,17,1600,574,212,15.9,327,866.0,320,970.0,212,730.4,207,1157.0,207,HYB2,5,FAIL,verify:verify_equality
+qcla_mod_7.qasm,26,1120,413,237,11.3,TIMEOUT,-,TIMEOUT,-,234,5358.4,232,12904.0,232,HYB2,5,FAIL,PB:PB timeout >15s; FO:FO timeout >15s; verify:verify_equality
+hwb6.qasm,7,319,105,75,3.0,80,31.4,80,45.9,71,57.6,71,87.2,71,HYB1,4,PASS,verify:compare_tensors
+qcla_com_7.qasm,24,559,203,95,4.4,113,5961.4,111,5750.1,92,1891.6,92,3459.0,92,HYB1,3,FAIL,verify:verify_equality
+qft_4.qasm,5,187,69,67,1.5,67,12.7,67,20.5,66,24.1,65,40.1,65,HYB2,2,PASS,verify:compare_tensors
+mod_red_21.qasm,11,346,119,73,3.3,83,133.6,83,140.6,73,81.3,72,141.0,72,HYB2,1,FAIL,verify:verify_equality
+hwb10.qasm,16,91642,29939,15891,7122.8,TIMEOUT,-,TIMEOUT,-,TIMEOUT,-,SKIPPED,-,15891,QZ,0,TIMEOUT,PB:PB timeout >15s; FO:FO timeout >15s; HYB1:HYB1 timeout >15s; HYB2:HYB1 did not complete; verify:verify_equality timeout >15s
+hwb8.qasm,12,18220,5887,3517,478.7,4343,7266.1,4325,11248.0,TIMEOUT,-,SKIPPED,-,3517,QZ,0,TIMEOUT,HYB1:HYB1 timeout >15s; HYB2:HYB1 did not complete; verify:verify_equality timeout >15s
+ham15-high.qasm,20,6712,2457,1019,111.8,1566,7302.3,1600,8076.1,1019,4183.7,1019,8067.6,1019,QZ,0,TIMEOUT,verify:verify_equality timeout >15s
+mod_adder_1024.qasm,28,5425,1995,1011,50.0,TIMEOUT,-,TIMEOUT,-,TIMEOUT,-,SKIPPED,-,1011,QZ,0,TIMEOUT,PB:PB timeout >15s; FO:FO timeout >15s; HYB1:HYB1 timeout >15s; HYB2:HYB1 did not complete; verify:verify_equality timeout >15s
+gf2^10_mult.qasm,30,1747,700,410,32.8,TIMEOUT,-,TIMEOUT,-,TIMEOUT,-,SKIPPED,-,410,QZ,0,TIMEOUT,PB:PB timeout >15s; FO:FO timeout >15s; HYB1:HYB1 timeout >15s; HYB2:HYB1 did not complete; verify:verify_equality timeout >15s
+gf2^9_mult.qasm,27,1419,567,351,21.5,TIMEOUT,-,TIMEOUT,-,TIMEOUT,-,SKIPPED,-,351,QZ,0,TIMEOUT,PB:PB timeout >15s; FO:FO timeout >15s; HYB1:HYB1 timeout >15s; HYB2:HYB1 did not complete; verify:verify_equality timeout >15s
+gf2^8_mult.qasm,24,1139,448,264,16.7,TIMEOUT,-,TIMEOUT,-,TIMEOUT,-,SKIPPED,-,264,QZ,0,TIMEOUT,PB:PB timeout >15s; FO:FO timeout >15s; HYB1:HYB1 timeout >15s; HYB2:HYB1 did not complete; verify:verify_equality timeout >15s
+gf2^7_mult.qasm,21,865,343,217,10.7,TIMEOUT,-,TIMEOUT,-,TIMEOUT,-,SKIPPED,-,217,QZ,0,TIMEOUT,PB:PB timeout >15s; FO:FO timeout >15s; HYB1:HYB1 timeout >15s; HYB2:HYB1 did not complete; verify:verify_equality timeout >15s
+grover_5.qasm,9,1023,336,166,7.1,223,95.7,223,129.8,166,149.7,166,234.4,166,QZ,0,TIMEOUT,verify:compare_tensors timeout >15s
+gf2^6_mult.qasm,18,639,252,150,7.4,TIMEOUT,-,TIMEOUT,-,TIMEOUT,-,SKIPPED,-,150,QZ,0,PASS,PB:PB timeout >15s; FO:FO timeout >15s; HYB1:HYB1 timeout >15s; HYB2:HYB1 did not complete; verify:verify_equality
+qcla_adder_10.qasm,36,657,238,162,6.7,TIMEOUT,-,TIMEOUT,-,TIMEOUT,-,SKIPPED,-,162,QZ,0,PASS,PB:PB timeout >15s; FO:FO timeout >15s; HYB1:HYB1 timeout >15s; HYB2:HYB1 did not complete; verify:verify_equality
+barenco_tof_10.qasm,19,578,224,100,4.7,174,427.4,146,460.9,100,417.3,100,754.7,100,QZ,0,PASS,verify:verify_equality
+gf2^5_mult.qasm,15,447,175,115,4.9,TIMEOUT,-,TIMEOUT,-,TIMEOUT,-,SKIPPED,-,115,QZ,0,PASS,PB:PB timeout >15s; FO:FO timeout >15s; HYB1:HYB1 timeout >15s; HYB2:HYB1 did not complete; verify:verify_equality
+ham15-low.qasm,17,535,161,97,6.0,123,158.1,123,190.3,97,207.1,97,363.9,97,QZ,0,PASS,verify:verify_equality
+tof_10.qasm,19,323,119,71,2.5,87,106.6,87,124.4,71,175.6,71,424.7,71,QZ,0,PASS,verify:verify_equality
+barenco_tof_5.qasm,9,218,84,40,2.3,64,25.0,56,32.6,40,28.3,40,48.7,40,QZ,0,PASS,verify:compare_tensors
+rc_adder_6.qasm,14,244,77,47,2.1,52,148.0,52,160.7,47,66.8,47,120.1,47,QZ,0,PASS,verify:verify_equality
+vbe_adder_3.qasm,10,190,70,24,1.6,32,52.6,32,59.2,24,27.7,24,47.1,24,QZ,0,PASS,verify:compare_tensors
+barenco_tof_4.qasm,7,146,56,28,1.7,42,11.1,38,16.5,28,17.4,28,26.7,28,QZ,0,PASS,verify:compare_tensors
+tof_5.qasm,9,133,49,31,1.4,37,12.2,37,16.9,31,21.7,31,44.7,31,QZ,0,PASS,verify:compare_tensors
+tof_4.qasm,7,95,35,23,1.1,27,6.7,27,10.1,23,12.4,23,21.9,23,QZ,0,PASS,verify:compare_tensors
+barenco_tof_3.qasm,5,76,28,16,1.0,20,4.2,20,6.4,16,7.6,16,12.1,16,QZ,0,PASS,verify:compare_tensors
+mod5_4.qasm,5,79,28,8,1.1,8,4.3,8,5.3,8,5.7,8,9.2,8,QZ,0,PASS,verify:compare_tensors
+tof_3.qasm,5,57,21,15,1.1,17,3.5,17,5.6,15,7.6,15,11.9,15,QZ,0,PASS,verify:compare_tensors
+cycle_17_3.qasm,35,12866,4739,ERR,-,TIMEOUT,-,TIMEOUT,-,SKIPPED,-,SKIPPED,-,NONE,NONE,,SKIPPED,QZ:ValueError: No extractible vertex found.; PB:PB timeout >15s; FO:FO timeout >15s; HYB1:QZ did not complete; HYB2:HYB1 did not complete; verify:no completed pass

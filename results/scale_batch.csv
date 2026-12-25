@@ -1,0 +1,8 @@
+Circuit,Q,OrigT,Prev_Best,New_Best,Delta_vs_Prev,Trajectory,Verify,Elapsed_s,Saved_Path
+gf2^6_mult.qasm,18,252,150,150,+0,150,SV_PASS(21),279.59,-
+gf2^7_mult.qasm,21,343,217,214,-3,214,UNVERIFIED,266.77,results/verified_zx_qasm/gf2^7_mult_scale.qasm
+gf2^8_mult.qasm,24,448,264,264,+0,264,EXACT_PASS,274.87,-
+adder_8.qasm,24,399,163,163,+0,163,UNVERIFIED,13.04,-
+ham15-med.qasm,17,574,207,206,-1,212 -> 210 -> 208 -> 206,SV_PASS(21),14.67,results/verified_zx_qasm/ham15-med_scale.qasm
+qcla_mod_7.qasm,26,413,232,214,-18,229 -> 228 -> 226 -> 225 -> 221 -> 219 -> 216 -> 214,UNVERIFIED,47.56,results/verified_zx_qasm/qcla_mod_7_scale.qasm
+qcla_adder_10.qasm,36,238,158,141,-17,158 -> 153 -> 149 -> 146 -> 144 -> 143 -> 141,UNVERIFIED,140.87,results/verified_zx_qasm/qcla_adder_10_scale.qasm

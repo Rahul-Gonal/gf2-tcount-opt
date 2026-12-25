@@ -1,0 +1,102 @@
+{
+  "gf2^8_mult__wallfree": {
+    "name": "gf2^8_mult",
+    "init_total": 189,
+    "final_total": 114,
+    "core_init": 189,
+    "core_best": 114,
+    "outside_t": 0,
+    "verify": "SPARSE_PASS(12, min_ov=0.999999999999974, pd=9.7e-15)",
+    "elapsed_s": 115.4
+  },
+  "gf2^8_mult__bestcont": {
+    "name": "gf2^8_mult",
+    "init_total": 123,
+    "final_total": 121,
+    "core_init": 110,
+    "core_best": 108,
+    "outside_t": 13,
+    "verify": "SPARSE_PASS(12, min_ov=0.999999999999974, pd=9.9e-15)",
+    "elapsed_s": 90.5
+  },
+  "gf2^7_mult__wallfree": {
+    "name": "gf2^7_mult",
+    "init_total": 156,
+    "final_total": 105,
+    "core_init": 156,
+    "core_best": 105,
+    "outside_t": 0,
+    "verify": "SPARSE_PASS(13, min_ov=0.999999999999980, pd=7.9e-15)",
+    "elapsed_s": 104.6
+  },
+  "gf2^7_mult__bestcont": {
+    "name": "gf2^7_mult",
+    "init_total": 114,
+    "final_total": 114,
+    "core_init": 104,
+    "core_best": 104,
+    "outside_t": 10,
+    "verify": "UNCHANGED",
+    "elapsed_s": 87.6
+  },
+  "gf2^6_mult__wallfree": {
+    "name": "gf2^6_mult",
+    "init_total": 105,
+    "final_total": 71,
+    "core_init": 105,
+    "core_best": 71,
+    "outside_t": 0,
+    "verify": "SPARSE_PASS(16, min_ov=0.999999999999984, pd=5.8e-15)",
+    "elapsed_s": 95.5
+  },
+  "gf2^6_mult__bestcont": {
+    "name": "gf2^6_mult",
+    "init_total": 71,
+    "final_total": 71,
+    "core_init": 71,
+    "core_best": 71,
+    "outside_t": 0,
+    "verify": "UNCHANGED",
+    "elapsed_s": 79.9
+  },
+  "gf2^5_mult__wallfree": {
+    "name": "gf2^5_mult",
+    "init_total": 93,
+    "final_total": 57,
+    "core_init": 93,
+    "core_best": 57,
+    "outside_t": 0,
+    "verify": "SPARSE_PASS(18, min_ov=0.999999999999989, pd=3.9e-15)",
+    "elapsed_s": 92.3
+  },
+  "gf2^5_mult__bestcont": {
+    "name": "gf2^5_mult",
+    "init_total": 64,
+    "final_total": 64,
+    "core_init": 57,
+    "core_best": 57,
+    "outside_t": 7,
+    "verify": "UNCHANGED",
+    "elapsed_s": 78.2
+  },
+  "gf2^4_mult__wallfree": {
+    "name": "gf2^4_mult",
+    "init_total": 63,
+    "final_total": 39,
+    "core_init": 63,
+    "core_best": 39,
+    "outside_t": 0,
+    "verify": "SPARSE_PASS(16, min_ov=0.999999999999993, pd=2.0e-15)",
+    "elapsed_s": 85.5
+  },
+  "gf2^4_mult__bestcont": {
+    "name": "gf2^4_mult",
+    "init_total": 39,
+    "final_total": 39,
+    "core_init": 39,
+    "core_best": 39,
+    "outside_t": 0,
+    "verify": "UNCHANGED",
+    "elapsed_s": 73.1
+  }
+}

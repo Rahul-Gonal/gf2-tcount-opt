@@ -1,0 +1,12 @@
+circuit,qubits,orig_t,v3_best,v4_best,winning_strategy,verify,num_blocks_extracted
+mod_mult_55.qasm,9,49,20,18,V2_global,EXACT_PASS,3
+hwb6.qasm,7,105,70,70,Multi_perturb,EXACT_PASS,12
+grover_5.qasm,9,336,166,166,V2_global,EXACT_PASS,11
+ham15-low.qasm,17,161,97,97,V2_global,EXACT_PASS,16
+qft_4.qasm,5,69,65,65,V2_global,EXACT_PASS,-
+csla_mux_3.qasm,15,70,44,42,V2_global,UNVERIFIED,-
+gf2^4_mult.qasm,12,112,52,58,V2_global,UNVERIFIED,-
+csum_mux_9.qasm,30,196,74,72,V2_global,UNVERIFIED,-
+adder_8.qasm,24,399,173,163,V2_global,UNVERIFIED,-
+gf2^5_mult.qasm,15,175,102,115,V2_global,EXACT_PASS,-
+qcla_adder_10.qasm,36,238,158,158,V3_blocks,UNVERIFIED,-

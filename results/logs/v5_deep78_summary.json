@@ -1,0 +1,24 @@
+{
+  "gf2^8_mult": {
+    "src": "gf2^8_mult__wallfree_114T.qasm",
+    "init_total": 114,
+    "final_total": 114,
+    "core_init": 114,
+    "core_best": 114,
+    "outside_t": 0,
+    "saved_t": 0,
+    "verify": "UNCHANGED",
+    "elapsed_s": 969.3
+  },
+  "gf2^7_mult": {
+    "src": "gf2^7_mult__wallfree_105T.qasm",
+    "init_total": 105,
+    "final_total": 100,
+    "core_init": 105,
+    "core_best": 100,
+    "outside_t": 0,
+    "saved_t": 5,
+    "verify": "SPARSE_PASS(15, min_ov=0.999999999999980, pd=7.5e-15)",
+    "elapsed_s": 964.6
+  }
+}
