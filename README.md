@@ -1,4 +1,4 @@
-# op-T-imize
+# op-T-mize
 
 T-gate count optimization for reversible quantum arithmetic circuits — specifically `GF(2^k)` finite-field multipliers (`k = 4..8`) — combining global algebraic bilinear seeding, wall-free Reed–Muller `RM(r-4, r)` 4-flat CUDA tunneling, exact subspace LNS, and sparse statevector verification.
 
@@ -100,7 +100,7 @@ python full_campaign.py
 ## Repository Layout
 
 ```text
-op-T-imize/
+op-T-mize/
 ├── circuits/
 │   ├── qasm/                  # Reference benchmark OpenQASM circuits
 │   ├── qasm3/                 # OpenQASM 3 variants
