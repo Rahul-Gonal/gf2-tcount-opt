@@ -1,6 +1,8 @@
-# op-T-imize
+# gf2-tcount-opt
 
 T-gate count optimization for reversible quantum arithmetic circuits — specifically `GF(2^k)` finite-field multipliers (`k = 4..8`) — combining global algebraic bilinear seeding, wall-free Reed–Muller `RM(r-4, r)` 4-flat dual-GPU CUDA tunneling, exact subspace SAT checks, and independent sparse statevector verification.
+
+Repository: [`https://github.com/Rahul-Gonal/gf2-tcount-opt`](https://github.com/Rahul-Gonal/gf2-tcount-opt)
 
 ## Headline Results
 
@@ -133,7 +135,22 @@ python full_campaign.py
 | `attack_gf2_5.py`, `attack_gf2_6_r18.py`, `attack_gf2_7_r21.py`, `attack_gf2_8_r24.py`, `attack_gf2_8_u256.py` | Incremental rank/width scaling drivers (`r <= 13 -> 18 -> 21 -> 24`, `u128 -> Bits256`). |
 | `push_gf2_5_deep.py`, `push_gf2_5_r15.py`, `push_gf2_6_r18.py`, `push_gf2_7_and_audit_8.py`, `push_gf2_8_r24.py`, `push_qcla.py`, `run_lns_gf2_5_core.py` | Single-benchmark iterative deepening, block auditing, and Round-2 LNS scripts. |
 
+## Citation
+
+If you use the baseline benchmark circuits from PennyLane Datasets, please cite **`op-T-mize`**:
+
+```bibtex
+@misc{Kottmann2024_op-T-mize,
+  author       = {Kottmann, Korbinian},
+  title        = {T-gate optimization (op-T-mize)},
+  year         = {2024},
+  howpublished = {PennyLane Datasets},
+  url          = {https://pennylane.ai/datasets/op-t-mize},
+  note         = {Updated 2026-04-22; CC BY-SA 4.0}
+}
+```
+
 ## License & Attribution
 
-- **Original code, notebooks, scripts, and optimized `.qasm` outputs** in this repository are released under the **MIT License** ([`LICENSE`](LICENSE)).
+- **Original code, notebooks, scripts, and optimized `.qasm` outputs** in `gf2-tcount-opt` are released under the **MIT License** ([`LICENSE`](LICENSE)).
 - **Baseline benchmark `.qasm` circuits** under `circuits/qasm/` originate from PennyLane's **`op-T-mize`** dataset ([`https://pennylane.ai/datasets/op-t-mize`](https://pennylane.ai/datasets/op-t-mize), updated 2026-04-22, citation key `Kottmann2024_op-T-mize`), licensed under **CC BY-SA 4.0**.
