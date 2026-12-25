@@ -25,6 +25,7 @@ a.out
 # Archives, staging directories & logs
 *.zip
 _import_tmp/
+_tools/
 results/_*
 results/archive/
 *.log

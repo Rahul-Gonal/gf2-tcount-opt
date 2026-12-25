@@ -1,24 +1,24 @@
 # gf2-tcount-opt
 
-T-gate count optimization for reversible quantum arithmetic circuits — specifically `GF(2^k)` finite-field multipliers (`k = 4..8`) — combining global algebraic bilinear seeding, wall-free Reed–Muller `RM(r-4, r)` 4-flat dual-GPU CUDA tunneling, exact subspace SAT checks, and independent sparse statevector verification.
+T-gate count optimization for reversible quantum arithmetic circuits — specifically `GF(2^k)` finite-field multipliers (`k = 4..8`) — combining global algebraic bilinear seeding, wall-free Reed–Muller `RM(r-4, r)` 4-flat dual-GPU CUDA tunneling, exact subspace SAT checks, independent sparse statevector verification, and formal path-sum equivalence verification via `feynver` (`meamy/feynman`).
 
 Repository: [`https://github.com/Rahul-Gonal/gf2-tcount-opt`](https://github.com/Rahul-Gonal/gf2-tcount-opt)
 
 ## Headline Results
 
-All promoted circuits live in [`results/final_qasm/`](results/final_qasm/) and are re-verified from disk via [`scripts/verify_final.py`](scripts/verify_final.py).
+All promoted circuits live in [`results/final_qasm/`](results/final_qasm/) and are re-verified from disk via [`scripts/verify_final.py`](scripts/verify_final.py) and formally checked for exact path-sum equivalence via [`scripts/qasm_to_qc_and_verify.py`](scripts/qasm_to_qc_and_verify.py) (`feynver` from `meamy/feynman`).
 
 | Circuit | Qubits | Orig T | QuiZX T | Pre-Seed LNS T | Final T | Cut vs Orig | Cut vs QuiZX | Verify Status | QASM |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| `gf2^4_mult` | 12 | 112 | 68 | 43 | **39** | -65.2% | -42.6% | `SPARSE_PASS(22)` | `results/final_qasm/gf2^4_mult_39T.qasm` |
-| `gf2^5_mult` | 15 | 175 | 115 | 87 | **57** | -67.4% | -50.4% | `SPARSE_PASS(22)` | `results/final_qasm/gf2^5_mult_57T.qasm` |
-| `gf2^6_mult` | 18 | 252 | 150 | 115 | **71** | -71.8% | -52.7% | `SPARSE_PASS(22)` | `results/final_qasm/gf2^6_mult_71T.qasm` |
-| `gf2^7_mult` | 21 | 343 | 217 | 163 | **100** | -70.8% | -53.9% | `SPARSE_PASS(22)` | `results/final_qasm/gf2^7_mult_100T.qasm` |
-| `gf2^8_mult` | 24 | 448 | 264 | 218 | **114** | -74.6% | -56.8% | `SPARSE_PASS(22)` | `results/final_qasm/gf2^8_mult_114T.qasm` |
-| **Total (`gf2^4..8_mult`)** | — | **1,330** | **814** | **626** | **381** | **-71.4%** | **-53.2%** | — | **-39.1% vs pre-seed LNS** |
-| `qcla_mod_7` | 26 | 413 | 237 | — | **214** | -48.2% | -9.7% | `SV_PASS_C128(2)`* | `results/final_qasm/qcla_mod_7_214T.qasm` |
+| `gf2^4_mult` | 12 | 112 | 68 | 43 | **39** | -65.2% | -42.6% | `SPARSE_PASS(22)` + `FEYNVER_PASS` | `results/final_qasm/gf2^4_mult_39T.qasm` |
+| `gf2^5_mult` | 15 | 175 | 115 | 87 | **57** | -67.4% | -50.4% | `SPARSE_PASS(22)` + `FEYNVER_PASS` | `results/final_qasm/gf2^5_mult_57T.qasm` |
+| `gf2^6_mult` | 18 | 252 | 150 | 115 | **71** | -71.8% | -52.7% | `SPARSE_PASS(22)` + `FEYNVER_PASS` | `results/final_qasm/gf2^6_mult_71T.qasm` |
+| `gf2^7_mult` | 21 | 343 | 217 | 163 | **100** | -70.8% | -53.9% | `SPARSE_PASS(22)` + `FEYNVER_PASS` | `results/final_qasm/gf2^7_mult_100T.qasm` |
+| `gf2^8_mult` | 24 | 448 | 264 | 218 | **114** | -74.6% | -56.8% | `SPARSE_PASS(22)` + `FEYNVER_PASS` | `results/final_qasm/gf2^8_mult_114T.qasm` |
+| **Total (`gf2^4..8_mult`)** | — | **1,330** | **814** | **626** | **381** | **-71.4%** | **-53.2%** | `ALL SPARSE_PASS(22) + FEYNVER_PASS` | **-39.1% vs pre-seed LNS** |
+| `qcla_mod_7` | 26 | 413 | 237 | — | **214** | -48.2% | -9.7% | `SV_PASS_C128(2)` + `FEYNVER_TIMEOUT(300s)`* | `results/final_qasm/qcla_mod_7_214T.qasm` |
 
-*\* `qcla_mod_7` (26q) exceeds the sparse statevector cap (`support 131072 > 65536`) and preserves the prior `SV_PASS_C128(2)` verification result. All `gf2^4..8_mult` circuits are wall-free (`0T` stranded outside the single Hadamard-free core phase block; `0` Hadamard gates between the first and last T-gate).*
+*\* All five `gf2^4..8_mult` circuits pass strict exact formal path-sum equivalence via `feynver` (`0.028s`–`0.762s`, exact equality including global phase; report in [`results/logs/feynver_report.json`](results/logs/feynver_report.json)). `qcla_mod_7` (26q) exceeds the sparse statevector cap (`support 131072 > 65536`) and times out in `feynver` at `300s`; it preserves the prior `SV_PASS_C128(2)` verification result. All `gf2^4..8_mult` circuits are wall-free (`0T` stranded outside the single Hadamard-free core phase block; `0` Hadamard gates between the first and last T-gate).*
 
 ![T-Count Comparison Across Benchmarks](docs/t_count_comparison.png)
 
@@ -59,6 +59,8 @@ pip install -r requirements.txt
 ### Run Independent Final Verification & Demo Notebook
 ```bash
 python scripts/verify_final.py
+# Formal path-sum equivalence verification (requires feynver from meamy/feynman):
+python scripts/qasm_to_qc_and_verify.py
 jupyter nbconvert --to notebook --execute --inplace demo.ipynb
 ```
 
@@ -86,6 +88,7 @@ python full_campaign.py
 | Path | Purpose |
 |---|---|
 | `scripts/verify_final.py` | Independent deterministic sparse statevector verifier (`max_support=65536`) and wall-free `HAD_between_Ts` helper. |
+| `scripts/qasm_to_qc_and_verify.py` | Exports QASM pairs to `.qc` with uniform labels (`q0..q{n-1}`) and runs formal path-sum equivalence via `feynver` (`meamy/feynman`). |
 | `demo.ipynb` | Executed PennyLane Community Demo notebook (table, comparison chart, live verification, caveats). |
 | `lns_block_solver.cpp` | Parallel C++23 LNS + TODD phase-polynomial optimizer (`Sig2368`, `Bits256`, up to 8 threads). |
 | `full_campaign.py` | Resumable, checkpointed, RAM-guarded CPU campaign driver across all benchmarks. |
@@ -120,7 +123,7 @@ python full_campaign.py
 |---|---|
 | `circuits/qasm/`, `circuits/qasm3/`, `circuits/qc/` | Reference benchmark circuits (baseline `.qasm` arithmetic circuits from PennyLane's `op-T-mize` dataset). |
 | `results/final_qasm/` | Promoted canonical best verified `.qasm` files (`39T`, `57T`, `71T`, `100T`, `114T`, `214T`). |
-| `results/logs/` | Preserved JSON summaries (`manifest.json`, `kaggle_seed_checkpoint.json`, `rm_tunnel_summary.json`, `v4_summary.json`, `v5_deep78_summary.json`). |
+| `results/logs/` | Preserved JSON summaries (`manifest.json`, `kaggle_seed_checkpoint.json`, `rm_tunnel_summary.json`, `v4_summary.json`, `v5_deep78_summary.json`, `feynver_report.json`). |
 | `results/final_leaderboard.csv`, `results/final_leaderboard.md` | Regenerated final benchmark leaderboard in CSV and Markdown. |
 | `results/*.csv` | Historical local run tables (`baseline.csv`, `benchmark_v2.csv`, `opt_v3.csv`, `opt_v4.csv`, `scale_batch.csv`). |
 | `docs/t_count_comparison.png` | Publication-clean grouped bar chart generated by `demo.ipynb`. |

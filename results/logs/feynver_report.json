@@ -1,0 +1,90 @@
+{
+  "feynver_bin": "/Users/rgo75/.local/bin/feynver",
+  "timestamp_utc": "2026-12-25T17:49:50Z",
+  "results": [
+    {
+      "circuit": "gf2^4_mult",
+      "qubits": 12,
+      "orig_t": 112,
+      "final_t": 39,
+      "orig_qc": "_import_tmp/feynver/gf2^4_mult_orig.qc",
+      "opt_qc": "_import_tmp/feynver/gf2^4_mult_opt.qc",
+      "timeout_s": 120.0,
+      "returncode": 0,
+      "runtime_s": 0.028,
+      "status": "PASS",
+      "stdout": "Equal (took 0.020s)",
+      "stderr": ""
+    },
+    {
+      "circuit": "gf2^5_mult",
+      "qubits": 15,
+      "orig_t": 175,
+      "final_t": 57,
+      "orig_qc": "_import_tmp/feynver/gf2^5_mult_orig.qc",
+      "opt_qc": "_import_tmp/feynver/gf2^5_mult_opt.qc",
+      "timeout_s": 120.0,
+      "returncode": 0,
+      "runtime_s": 0.065,
+      "status": "PASS",
+      "stdout": "Equal (took 0.055s)",
+      "stderr": ""
+    },
+    {
+      "circuit": "gf2^6_mult",
+      "qubits": 18,
+      "orig_t": 252,
+      "final_t": 71,
+      "orig_qc": "_import_tmp/feynver/gf2^6_mult_orig.qc",
+      "opt_qc": "_import_tmp/feynver/gf2^6_mult_opt.qc",
+      "timeout_s": 120.0,
+      "returncode": 0,
+      "runtime_s": 0.167,
+      "status": "PASS",
+      "stdout": "Equal (took 0.148s)",
+      "stderr": ""
+    },
+    {
+      "circuit": "gf2^7_mult",
+      "qubits": 21,
+      "orig_t": 343,
+      "final_t": 100,
+      "orig_qc": "_import_tmp/feynver/gf2^7_mult_orig.qc",
+      "opt_qc": "_import_tmp/feynver/gf2^7_mult_opt.qc",
+      "timeout_s": 120.0,
+      "returncode": 0,
+      "runtime_s": 0.341,
+      "status": "PASS",
+      "stdout": "Equal (took 0.330s)",
+      "stderr": ""
+    },
+    {
+      "circuit": "gf2^8_mult",
+      "qubits": 24,
+      "orig_t": 448,
+      "final_t": 114,
+      "orig_qc": "_import_tmp/feynver/gf2^8_mult_orig.qc",
+      "opt_qc": "_import_tmp/feynver/gf2^8_mult_opt.qc",
+      "timeout_s": 120.0,
+      "returncode": 0,
+      "runtime_s": 0.762,
+      "status": "PASS",
+      "stdout": "Equal (took 0.739s)",
+      "stderr": ""
+    },
+    {
+      "circuit": "qcla_mod_7",
+      "qubits": 26,
+      "orig_t": 413,
+      "final_t": 214,
+      "orig_qc": "_import_tmp/feynver/qcla_mod_7_orig.qc",
+      "opt_qc": "_import_tmp/feynver/qcla_mod_7_opt.qc",
+      "timeout_s": 300.0,
+      "returncode": null,
+      "runtime_s": 300.045,
+      "status": "TIMEOUT",
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}
